@@ -12,6 +12,7 @@ from opendeck import (
     InputError,
     Observer,
     Result,
+    RotationDirection,
     Slot,
     Status,
     Subject,
@@ -35,6 +36,52 @@ def test_application_receives_virtual_keys_through_public_input_contract():
         return received
 
     assert receive(Provider()) == [primary, secondary, primary]
+
+
+def test_application_selects_an_action_for_each_rotation_in_order():
+    """回転入力の割当テスト。
+
+    同じ方向の連続入力もそれぞれ実行し、方向ごとに選んだActionを呼ぶ。
+    """
+    calls: list[str] = []
+
+    class Operation(Action):
+        def __init__(self, name: str) -> None:
+            self.name = name
+
+        def run(self) -> Result:
+            calls.append(self.name)
+            return Result(Status.DONE)
+
+    def execute(
+        input: Input[RotationDirection], actions: dict[RotationDirection, Action]
+    ) -> None:
+        while (direction := input.take()) is not None:
+            assert actions[direction].run() == Result(Status.DONE)
+
+    source = Source[RotationDirection]()
+    source.start()
+    try:
+        for direction in (
+            RotationDirection.CLOCKWISE,
+            RotationDirection.CLOCKWISE,
+            RotationDirection.COUNTERCLOCKWISE,
+        ):
+            assert source.publish(direction)
+        execute(
+            source.input,
+            {
+                RotationDirection.CLOCKWISE: Operation("increment"),
+                RotationDirection.COUNTERCLOCKWISE: Operation("decrement"),
+            },
+        )
+        assert calls == ["increment", "increment", "decrement"]
+        assert source.input.take() is None
+        source.fail("disconnected")
+        with pytest.raises(InputError, match="disconnected"):
+            source.input.take()
+    finally:
+        source.close()
 
 
 def test_application_changes_key_configuration_without_changing_adaptation():

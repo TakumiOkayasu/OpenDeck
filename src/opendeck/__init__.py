@@ -1,7 +1,17 @@
 """Device-independent operations for a configurable control surface."""
 
 from .bindings import Binding
-from .model import Change, Chord, Direction, Result, Slot, Status, Swipe, TouchPoint
+from .model import (
+    Change,
+    Chord,
+    Direction,
+    Result,
+    RotationDirection,
+    Slot,
+    Status,
+    Swipe,
+    TouchPoint,
+)
 from .ports import (
     Action,
     Button,
@@ -37,6 +47,7 @@ __all__ = [
     "OutputVolume",
     "Read",
     "Result",
+    "RotationDirection",
     "Slot",
     "Status",
     "Subject",
