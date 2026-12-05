@@ -16,7 +16,9 @@ SDKを必要としないreplayでも、同じ認識・状態・割り当て・�
 外部拡張の読み込み・開始・終了の管理、設定画面は未実装である。
 N4 Proの画像描画とタッチ入力は[表示とタッチ入力](design/display.md)を参照する。
 回転と押下の要求・現行APIとの差分・次の設計手順は[入力APIの対応計画](plans/input-api.md)で扱う。
-回転の公開契約、データの適合、操作への接続は未実装である。
+回転の公開値 `RotationDirection` をC++とPythonで提供する。
+Pythonでは `Input[RotationDirection]` から方向を取得し、構成済みの `Action` を選ぶ経路をfakeで検証する。
+N4 Proのノブ通知からの変換と、押下中の回転を扱う割り当ての接続は未実装である。
 外部ホストの利用要求と責務は[要件案](requirements/extensions.md)と[基本設計案](design/extensions.md)、
 具体方式と実装順序は[設計・実装プラン](plans/extension-host.md)で別途提案する。
 同プランの追加を、外部ホストや新しい公開APIの導入済み記録とはしない。

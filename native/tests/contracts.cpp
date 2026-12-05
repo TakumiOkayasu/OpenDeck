@@ -32,6 +32,9 @@ int main() {
 #else
 static_assert(std::is_abstract_v<Read<bool>>);
 static_assert(std::is_abstract_v<Input<Change>>);
+static_assert(std::same_as<decltype(std::declval<Input<RotationDirection> &>().take()),
+                           std::optional<RotationDirection>>);
+static_assert(RotationDirection::clockwise != RotationDirection::counterclockwise);
 static_assert(std::is_abstract_v<Observer>);
 static_assert(std::is_abstract_v<Subject>);
 static_assert(std::is_abstract_v<Button>);
