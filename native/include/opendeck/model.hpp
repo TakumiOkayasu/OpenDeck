@@ -27,6 +27,8 @@ struct TouchPoint {
 
 enum class Direction { left, right };
 
+enum class RotationDirection { clockwise, counterclockwise };
+
 struct Swipe {
     Direction direction;
     bool operator==(const Swipe &) const = default;

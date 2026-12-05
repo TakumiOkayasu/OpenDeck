@@ -22,6 +22,11 @@ class Direction(StrEnum):
     RIGHT = "right"
 
 
+class RotationDirection(StrEnum):
+    CLOCKWISE = "clockwise"
+    COUNTERCLOCKWISE = "counterclockwise"
+
+
 @dataclass(frozen=True, slots=True)
 class Swipe:
     direction: Direction
